@@ -22,8 +22,8 @@ export default function Home() {
   useEffect(() => {
     const stored = localStorage.getItem("user");
     if (stored) {
-      setUser(JSON.parse(stored));
-    }
+  setUser(JSON.parse(stored) as User);
+}
   }, []);
 
   const logout = () => {
