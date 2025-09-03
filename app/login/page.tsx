@@ -27,9 +27,14 @@ export default function LoginPage() {
       } else {
         throw new Error("Invalid email or password");
       }
-    } catch (err: any) {
-      setError(err.message);
-    } finally {
+    } catch (err: unknown) {
+  if (err instanceof Error) {
+    setError(err.message);
+  } else {
+    setError("Something went wrong");
+  }
+}
+ finally {
       setLoading(false);
     }
   };
@@ -83,7 +88,7 @@ export default function LoginPage() {
         </form>
 
         <p className="text-sm text-gray-400 mt-6 text-center">
-          Don't have an account?{" "}
+          Don&apos;t have an account?{" "}
           <Link href="/signup" className="text-blue-400 hover:underline">
             Create one
           </Link>

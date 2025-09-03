@@ -25,9 +25,13 @@ export default function SignupPage() {
       }
       localStorage.setItem("user", JSON.stringify(form));
       router.push("/");
-    } catch (err: any) {
-      setError(err.message);
-    } finally {
+    } catch (err: unknown) {
+  if (err instanceof Error) {
+    setError(err.message);
+  } else {
+    setError("Something went wrong");
+  }
+} finally {
       setLoading(false);
     }
   };
@@ -72,7 +76,6 @@ export default function SignupPage() {
               name="password"
               placeholder="enter your password"
               required
-              minLength={6}
               value={form.password}
               onChange={onChange}
               className="w-full rounded-xl bg-slate-800 border border-slate-700 px-3 py-2 outline-none focus:border-blue-500"

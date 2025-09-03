@@ -1,8 +1,9 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
+import { Suspense } from "react";
 
-export default function SearchPage() {
+function SearchContent() {
   const searchParams = useSearchParams();
   const query = searchParams.get("query");
 
@@ -25,11 +26,21 @@ export default function SearchPage() {
               <h3 className="text-sm font-semibold text-blue-300">
                 {query} Result {i + 1}
               </h3>
-              <p className="text-xs text-gray-400">⭐ {Math.floor(Math.random() * 10)}/10</p>
+              <p className="text-xs text-gray-400">
+                ⭐ {Math.floor(Math.random() * 10)}/10
+              </p>
             </div>
           </div>
         ))}
       </div>
     </div>
+  );
+}
+
+export default function SearchPage() {
+  return (
+    <Suspense fallback={<div className="text-white p-6">Loading search...</div>}>
+      <SearchContent />
+    </Suspense>
   );
 }
